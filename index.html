@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz C animé</title>
+<meta name="claude:search" content="Application de révision du langage C en français pour préparer un test technique ou une review de projet : plus de 150 exercices en quatre formats (QCM de théorie, prédire la sortie d'un programme, trouver le bug, écrire du code à trous), des leçons par chapitre, un examen blanc chronométré, des flashcards et une fiche mémo à imprimer. Un outil de review analyse un dépôt GitHub public ou du code collé : qui a fait quoi, chaque ligne de C expliquée (variables, ce qu'on peut changer, questions pièges), questions d'oral. Couvre gcc, pointeurs, mémoire, listes chaînées, piles et files, arbres binaires, récursivité, tris, macros, tables de hachage, printf. Fond bleu glacier ou encre sombre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="home" class="view in">
+  <header class="band top">
+    <div class="floaters" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="brand"><div class="mk"><i>C</i>Trimestre C</div><div class="rt"><span class="pill" id="best" hidden></span><button class="themebtn" id="theme" aria-label="Changer de thème clair ou sombre"></button></div></div>
+      <div class="hgrid">
+        <div>
+          <h1>Le C, de gcc aux <em>arbres binaires</em></h1>
+          <p class="lead" id="lead"></p>
+          <div class="stats" id="stats"></div>
+        </div>
+        <div class="start">
+          <h2>S'entraîner</h2>
+          <p>Quatre formats, un seul objectif : être prêt pour le test.</p>
+          <div class="modes" id="modes"></div>
+          <button class="btn ghost wide" id="errs" hidden></button>
+          <label class="sw" for="optT">Chronomètre de 40 secondes (QCM)<input type="checkbox" id="optT"></label>
+          <label class="sw" for="optS">Mélanger les réponses (QCM)<input type="checkbox" id="optS"></label>
+        </div>
+      </div>
+      <div class="herofig"><svg id="hero" role="img" aria-label="Les quatre étapes de gcc : préprocesseur, compilation, assemblage, édition de liens"></svg></div>
+    </div>
+  </header>
+  <section class="band">
+    <div class="wrap">
+      <h2>Réviser autrement</h2>
+      <p class="sub">Apprendre avant de s'entraîner, ou s'entraîner comme le jour J.</p>
+      <div class="tools" id="tools"></div>
+      <button class="rvbanner" id="rvbanner" type="button"></button>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>Un chapitre à la fois</h2>
+      <p class="sub">Dix-huit chapitres. Touche-en un pour choisir la leçon ou le format. Les points s'allument quand tu maîtrises un format.</p>
+      <div class="chs" id="chs"></div>
+    </div>
+  </section>
+</div>
+
+<div id="quiz" class="view" hidden>
+  <div id="qtop"><div class="in">
+    <div class="qrow"><button class="iconbtn" id="quit" aria-label="Quitter la séance"></button><span class="tag" id="tag"></span><span class="sp"></span><span class="pill2 clock" id="clock" hidden></span><span class="pill2" id="streakp" hidden></span><span class="pill2" id="scorep"></span><div class="ring" id="ring" hidden><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="19"/><circle class="rv" cx="23" cy="23" r="19"/></svg><b id="tnum">40</b></div></div>
+    <div class="segs" id="segs"></div>
+  </div></div>
+  <div class="band"><div class="wrap narrow" id="qz"></div></div>
+</div>
+
+<div id="end" class="view" hidden></div>
+
+<div id="rev" class="view" hidden>
+  <div class="band" style="padding-bottom:14px"><div class="wrap narrow">
+    <h1 style="font-size:clamp(28px,5vw,42px)">Révision complète</h1>
+    <p class="sub" id="revsub"></p>
+  </div></div>
+  <div class="revhead"><div class="wrap narrow revbar"><div class="filters" id="kfilters"></div><div class="filters" id="filters"></div><input class="search" id="search" type="search" placeholder="Chercher un mot : pointeur, free, arbre..." aria-label="Chercher dans la révision"></div></div>
+  <div class="band" style="padding-top:0"><div class="wrap narrow" id="revlist"></div></div>
+</div>
+
+<div id="review" class="view" hidden>
+  <div class="band" style="padding-bottom:14px"><div class="wrap narrow">
+    <span class="kicker">Review de projet</span>
+    <h1 style="font-size:clamp(28px,5vw,42px)">Review de ton projet</h1>
+    <p class="sub" id="rvsub"></p>
+  </div></div>
+  <div class="revhead"><div class="wrap narrow revbar"><div class="filters" id="rvtabs" role="tablist"></div></div></div>
+  <div class="band" style="padding-top:10px"><div class="wrap narrow" id="rvbody"></div></div>
+</div>
+
+<div id="one" class="view" hidden>
+  <div class="band"><div class="wrap narrow"><button class="crumb" id="oneback"></button><div id="onebody"></div></div></div>
+</div>
+
+<div id="course" class="view" hidden>
+  <div class="band"><div class="wrap">
+    <h1 style="font-size:clamp(28px,5vw,42px)">Mode Cours</h1>
+    <p class="sub">Une leçon courte par chapitre, avec schémas animés et exemples. Lis, puis entraîne-toi sur le même chapitre.</p>
+    <div class="crs" id="crs"></div>
+  </div></div>
+</div>
+
+<div id="lesson" class="view lesson" hidden>
+  <div class="band"><div class="wrap narrow" id="lessonbody"></div></div>
+</div>
+
+<div id="cards" class="view" hidden>
+  <div class="band"><div class="wrap narrow">
+    <h1 style="font-size:clamp(28px,5vw,42px)">Flashcards</h1>
+    <p class="sub">Touche la carte pour la retourner. Dis « Je sais » ou « À revoir » : les cartes à revoir reviennent en premier.</p>
+    <div class="deckbar"><select id="fcch" aria-label="Chapitre"></select><select id="fcmode" aria-label="Cartes à afficher"><option value="all">Toutes les cartes</option><option value="todo">Seulement à revoir</option></select><button class="btn ghost" id="fcshuf" style="min-height:44px;padding:8px 16px"></button></div>
+    <div id="fcbody"></div>
+  </div></div>
+</div>
+
+<div id="memo" class="view" hidden>
+  <div class="band"><div class="wrap">
+    <h1 style="font-size:clamp(28px,5vw,42px)">Fiche mémo</h1>
+    <p class="sub noprint">Tout l'essentiel en une page. Pour l'imprimer, utilise Ctrl + P (ou Cmd + P sur Mac) : seule la fiche sera imprimée.</p>
+    <div class="deckbar noprint"><select id="memoch" aria-label="Chapitre"></select><button class="btn ghost" id="memocopy" style="min-height:44px;padding:8px 16px">Copier le texte</button></div>
+    <div class="memo" id="memobody"></div>
+  </div></div>
+</div>
+
+<nav id="dock" aria-label="Navigation">
+  <button data-go="home" aria-current="true"></button>
+  <button data-go="course"></button>
+  <button data-go="cards"></button>
+  <button data-go="rev"></button>
+  <button data-go="memo"></button>
+  <button data-go="review"></button>
+</nav>
+<div id="pick" aria-hidden="true"><div class="box" role="dialog" aria-modal="true" aria-labelledby="pickt"></div></div>
+<div id="sheet" inert><div class="in"></div></div>
+<div id="fx" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="course.js"></script>
+<script src="predict.js"></script>
+<script src="bugs.js"></script>
+<script src="code.js"></script>
+<script src="viz.js"></script>
+<script src="viz2.js"></script>
+<script src="lines.js"></script>
+<script src="analyze.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
