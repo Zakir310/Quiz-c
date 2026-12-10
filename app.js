@@ -670,7 +670,7 @@ const rvDraw = () => {
   lazyAll('#rvbody');
 };
 const openReview = (tab) => { if (!RV && window.REVIEW && tab) rvSet(window.REVIEW); if (RV && tab) rvs.tab = tab; rvDraw(); if (st.view != 'review') show('review'); else scrollTo(0, 0); };
-const PAGES = 'https://zakir310.github.io/Quiz-c/';
+const PAGES = 'https://quiz-c.zakir.pro/';
 const rvRun = async () => {
   const url = ($('#rvurl') && $('#rvurl').value || rvs.url).trim(); rvs.url = url; rvs.err = ''; rvs.busy = true; rvs.stat = 'Je commence…'; rvDraw();
   try { const d = await window.analyzeRepo(url, t => { rvs.stat = t; const s = $('#rvstat'); if (s) s.textContent = t; }); rvs.busy = false; rvSet(d); }
